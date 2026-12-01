@@ -55,7 +55,7 @@ export async function createBooking(req, res, next) {
         return res.status(409).json({ success: false, message: "The seat layout changed. Refresh and choose your seats again." });
       }
       if (seatIds.some((seatId) => latestEvent.bookedSeats.includes(seatId))) {
-        return res.status(409).json({ success: false, message: "Seat already taken" });
+        return res.status(409).json({ success: false, message: "Seat already booked, please choose another" });
       }
       return res.status(409).json({ success: false, message: "Not enough seats are available for this booking." });
     }

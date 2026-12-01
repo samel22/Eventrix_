@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { connectDatabase } from "./config/db.js";
+import Booking from "./models/Booking.js";
 import Event from "./models/Event.js";
 import User from "./models/User.js";
 
@@ -86,7 +87,7 @@ const sampleEvents = [
   }
 ];
 
-// Seed the demo organizer and eight upcoming sample events into MongoDB.
+// Add the demo organizer's sample events without deleting existing events or bookings.
 async function seedDatabase() {
   await connectDatabase();
 
@@ -100,15 +101,34 @@ async function seedDatabase() {
     });
   }
 
-  await Event.deleteMany({ organizer: organizer._id });
-  const events = sampleEvents.map(({ daysFromNow, ...event }) => ({
-    ...event,
-    date: new Date(Date.now() + daysFromNow * 24 * 60 * 60 * 1000),
-    seatsAvailable: event.totalSeats,
-    organizer: organizer._id
-  }));
-  await Event.insertMany(events);
-  console.log("Seeded 8 events. Organizer: organizer@eventrix.demo / EventrixDemo2026!");
+  const now = new Date();
+  for (const { daysFromNow, ...eventData } of sampleEvents) {
+    const event = await Event.findOne({ organizer: organizer._id, title: eventData.title });
+    const date = new Date(now.getTime() + daysFromNow * 24 * 60 * 60 * 1000);
+    if (!event) {
+      await Event.create({
+        ...eventData,
+        date,
+        seatsAvailable: eventData.totalSeats,
+        seatsPerRow: 10,
+        organizer: organizer._id
+      });
+      continue;
+    }
+
+    const hasConfirmedBookings = await Booking.exists({ event: event._id, status: "confirmed" });
+    if (event.date <= now && !hasConfirmedBookings) {
+      Object.assign(event, {
+        ...eventData,
+        date,
+        seatsAvailable: eventData.totalSeats,
+        seatsPerRow: 10,
+        bookedSeats: []
+      });
+      await event.save();
+    }
+  }
+  console.log("Seeded or refreshed unbooked sample events. Organizer: organizer@eventrix.demo / EventrixDemo2026!");
 }
 
 seedDatabase()

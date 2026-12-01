@@ -34,6 +34,54 @@ The project is intentionally organized into small files so it is easier to read,
 - A MongoDB Atlas connection string and a database user with read/write access
 
 
+<<<<<<< HEAD
+=======
+1. In MongoDB Atlas, create a database user, allow your development IP address, and copy the connection string.
+2. Open a terminal in the project folder and create the backend environment file:
+
+   ```powershell
+   Copy-Item server\.env.example server\.env
+   ```
+
+3. Edit `server\.env`. Replace the MongoDB placeholders and set a long, private `JWT_SECRET`. Keep this file local; it contains secrets.
+4. Install and seed the backend:
+
+   ```powershell
+   cd server
+   npm install
+   npm run seed
+   ```
+
+   The seed command creates the demo organizer and eight upcoming sample events with unique category-matched images and INR prices. It adds missing samples and refreshes expired samples only when they have no confirmed bookings; it does not delete events or bookings.
+5. In the same `server` folder, start the API:
+
+   ```powershell
+   npm run dev
+   ```
+
+   The API listens at `http://localhost:5000`. On startup it additively backfills legacy event fields (`availableSeats`, `location`, and `image`) into the current schema fields; the original fields are retained. `http://localhost:5173` is allowed by CORS by default.
+6. Open a second terminal at the project root and install/start the frontend:
+
+   ```powershell
+   npm install
+   npm run dev
+   ```
+
+7. Open `http://localhost:5173`.
+
+The frontend uses `http://localhost:5000/api` by default. To use a different API address, create a root `.env` containing `VITE_API_URL=http://your-api-host/api`, then restart Vite.
+
+### Demo organizer login
+
+- Email: `organizer@eventrix.demo`
+- Password: `EventrixDemo2026!`
+
+New accounts are attendee accounts. To try the organizer dashboard, use the seeded organizer account.
+
+## API endpoints
+
+All responses use a JSON envelope such as `{ "success": true, "data": ... }`. Errors use `{ "success": false, "message": "..." }`. Protected endpoints require `Authorization: Bearer <token>`.
+
 
 | Method | Endpoint | Access | Purpose |
 | --- | --- | --- | --- |
