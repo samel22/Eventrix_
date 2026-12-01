@@ -62,6 +62,8 @@ The project is intentionally organized into small files so it is easier to read,
 
 Legacy booking aliases `/api/bookings/mine` and `PATCH /api/bookings/:id/cancel` remain available. Event links shared by Eventrix use `/event/:id`; the existing `/events/:id` route remains supported. `sort` accepts `date`, `priceAsc`, or `priceDesc`. `category` accepts `Music`, `Tech`, `Food`, `Art`, `Sports`, `Wedding`, `Comedy`, or `Workshop`.
 
+<img width="1907" height="893" alt="image" src="https://github.com/user-attachments/assets/36a8a743-0958-400e-a687-ac50a403e5c5" />
+
 
 
 
