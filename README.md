@@ -64,6 +64,12 @@ Legacy booking aliases `/api/bookings/mine` and `PATCH /api/bookings/:id/cancel`
 
 <img width="1907" height="893" alt="image" src="https://github.com/user-attachments/assets/36a8a743-0958-400e-a687-ac50a403e5c5" />
 
+<img width="1908" height="888" alt="image" src="https://github.com/user-attachments/assets/dd2b7894-ff2e-4645-9028-a3465abc3555" />
+<img width="1882" height="890" alt="image" src="https://github.com/user-attachments/assets/35800f0d-ecc5-4eab-bcef-d1415379f816" />
+<img width="1870" height="887" alt="image" src="https://github.com/user-attachments/assets/e2c63b7b-16ba-435d-b20d-042b38eeba3e" />
+
+
+
 
 
 
